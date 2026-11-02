@@ -1,5 +1,3 @@
-const checkFeedbacks = require('@companion-module/base');
-
 module.exports = function (self)
 {
 
@@ -18,14 +16,14 @@ module.exports = function (self)
 			keys.forEach((k) => methods.add( k ));
 		} while( obj = Reflect.getPrototypeOf( obj));
 
-		for( entry of methods ){ console.log( "Property ", entry ); }
+		for ( const entry of methods ) { console.log( "Property ", entry ); }
 	}
 	self.m_ticks++;
 
 	// Need to do this in a loop for each button in the list/dictionary as there is only one
 	// instance of the module
 
-	flag = false;
+	let flag = false;
 	Object.entries( self.m_list ).forEach( entry =>
 	{
 		const [key, value ] = entry;

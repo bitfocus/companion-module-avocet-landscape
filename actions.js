@@ -1,4 +1,6 @@
-const fs = require( 'fs' );
+const fs = require('fs')
+
+module.exports = function (self) {
 
 // The "num" parameter was originally used to connect the key press to the button name 
 // but was replaced by the button parameter which provides the actual name.
@@ -12,7 +14,6 @@ const fs = require( 'fs' );
 // 	max: 100,
 // },
 
-module.exports = function (self) {
 	self.setActionDefinitions({
 		press_action: {
 			name: 'ButtonPressed',
@@ -29,9 +30,9 @@ module.exports = function (self) {
 				const json_text = JSON.stringify( details );
 				console.log('Button event', json_text );
 
-				fs.writeFile( '/home/companion/python/queue/action.json', json_text, (err) =>
+				fs.writeFile( self.m_root_directory + 'queue/action.json', json_text, (err) =>
 				{
-					if ( err ) console.log( 'Error writing to buttons queue' );
+					if ( err ) console.log( 'Error writing to buttons queue', err );
 				});
 			},
 		},
@@ -50,9 +51,9 @@ module.exports = function (self) {
 				const json_text = JSON.stringify( details );
 				console.log('Button event', json_text );
 
-				fs.writeFile( '/home/companion/python/queue/action.json', json_text, (err) =>
+				fs.writeFile( self.m_root_directory + 'queue/action.json', json_text, (err) =>
 				{
-					if ( err ) console.log( 'Error writing to buttons queue' );
+					if ( err ) console.log( 'Error writing to buttons queue', err );
 				});
 			},
 		},

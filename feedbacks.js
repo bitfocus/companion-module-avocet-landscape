@@ -1,5 +1,7 @@
 const { combineRgb } = require('@companion-module/base')
 
+module.exports = async function (self) {
+
 // The "num" parameter was provided as part of the template provided. It was
 // removed as no longer used but retained as an example.
 // {
@@ -11,7 +13,6 @@ const { combineRgb } = require('@companion-module/base')
 // 	max: 24,
 // },
 
-module.exports = async function (self) {
 	self.setFeedbackDefinitions({
 		ChannelState: {
 			name: 'Panel Button State',
@@ -34,7 +35,8 @@ module.exports = async function (self) {
 				// console.log( "Feedbacks this Class name", self.constructor.name, " Ticks ", self.m_ticks,
 				// 		"Button ", feedback.options.button  );
 
-				values = self.m_list[ feedback.options.button ];
+				const values = self.m_list[ feedback.options.button ];
+				if ( values == null ) return false;
 			
 //				For testing only
 					
@@ -82,7 +84,8 @@ module.exports = async function (self) {
 
 			],
 			callback: (feedback) => {
-				values = self.m_list[ feedback.options.button ];
+				const values = self.m_list[ feedback.options.button ];
+				if ( values == null ) return false;
 				if ( values[ "m_ld_lamp_on" ] != values[ "m_lamp_on" ] ) 
 				{
 					values[ "m_ld_lamp_on" ] = values[ "m_lamp_on" ];

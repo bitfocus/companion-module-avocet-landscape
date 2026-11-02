@@ -1,4 +1,5 @@
 {
+	"type": "connection",
 	"id": "avocet-landscape",
 	"name": "avocet-landscape",
 	"shortname": "avocet-landscape",
@@ -14,10 +15,13 @@
 		}
 	],
 	"runtime": {
-		"type": "node18",
+		"type": "node26",
 		"api": "nodejs-ipc",
 		"apiVersion": "0.0.0",
-		"entrypoint": "../main.js"
+		"entrypoint": "../main.js",
+		"permissions": {
+			"filesystem": true
+		}
 	},
 	"legacyIds": ["avo-landscape"],
 	"manufacturer": "Avocet RT Ltd",
